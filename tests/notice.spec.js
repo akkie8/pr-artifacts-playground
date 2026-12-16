@@ -23,3 +23,11 @@ test('選んでいる絞り込みのボタンは aria-pressed で伝わる', asy
   await page.getByRole('button', { name: '新機能' }).click();
   await expect(page.getByRole('button', { name: '新機能' })).toHaveAttribute('aria-pressed', 'true');
 });
+
+test('キーボードだけで行を既読にできる', async ({ page }) => {
+  await page.goto(url);
+  await page.keyboard.press('Tab');
+  for (let i = 0; i < 5; i++) await page.keyboard.press('Tab');
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('未読 4 件')).toBeVisible({ timeout: 2000 });
+});
