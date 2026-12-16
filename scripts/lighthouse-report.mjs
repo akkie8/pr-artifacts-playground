@@ -10,7 +10,8 @@ const rows = cats.map(([k, n]) => {
   const a = score(base, k), b = score(head, k), d = b - a;
   return `<tr><th>${n}</th><td>${bar(a)}</td><td>${bar(b)}</td><td class="${d < 0 ? 'down' : d > 0 ? 'up' : ''}">${d > 0 ? '+' : ''}${d}</td></tr>`;
 }).join('');
-const mrows = metrics.map(([k, n]) => `<tr><th>${n}</th><td>${base.audits[k].displayValue}</td><td>${head.audits[k].displayValue}</td></tr>`).join('');
+const val = (r, k) => k === 'total-byte-weight' ? Math.round(r.audits[k].numericValue / 1024) + ' KiB' : r.audits[k].displayValue;
+const mrows = metrics.map(([k, n]) => `<tr><th>${n}</th><td>${val(base, k)}</td><td>${val(head, k)}</td></tr>`).join('');
 writeFileSync('lighthouse.html', `<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>Lighthouse の前後</title><style>
 body{margin:0;padding:24px 28px;font-family:-apple-system,"Hiragino Sans",sans-serif;color:#2b2b2b;background:#fafafa}
 h1{font-size:18px;font-weight:600;margin:0 0 4px}p{margin:0 0 16px;font-size:14px;color:#71717a}h2{font-size:15px;margin:24px 0 8px}

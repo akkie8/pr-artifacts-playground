@@ -13,7 +13,7 @@ function App() {
       <h1>お知らせ <span className="count">未読 {notices.length - read.size} 件</span></h1>
       <div className="filters">
         {['all', ...Object.keys(TAGS)].map(t => (
-          <button key={t} className={t === tag ? 'on' : ''} onClick={() => setTag(t)}>{t === 'all' ? 'すべて' : TAGS[t]}</button>
+          <button key={t} className={t === tag ? 'on' : ''} aria-pressed={t === tag} onClick={() => setTag(t)}>{t === 'all' ? 'すべて' : TAGS[t]}</button>
         ))}
       </div>
       <table>
