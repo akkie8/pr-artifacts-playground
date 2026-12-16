@@ -4,20 +4,29 @@
 <meta charset="utf-8">
 <title>お知らせ</title>
 <style>
-body{font-family:-apple-system,"Hiragino Sans",sans-serif;margin:40px;color:#222}
-h1{font-size:20px}
-ul{padding-left:20px}
-li{margin:8px 0}
-.date{color:#888;margin-right:8px}
+body{font-family:-apple-system,"Hiragino Sans",sans-serif;margin:0;background:#f6f5f2;color:#2b2b2b}
+main{max-width:880px;margin:56px auto;padding:0 32px}
+h1{font-size:24px;font-weight:600;margin:0 0 20px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+td{padding:16px 20px;border-bottom:1px solid #eeece7;font-size:15px}
+tr:last-child td{border-bottom:0}
+td.date{width:120px;color:#7a776f;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;margin-right:10px}
+.tag.info{background:#e6efec;color:#2f6f63}
+.tag.warn{background:#f6e7df;color:#9a4f2c}
+.tag.new{background:#e8ecf4;color:#3d5687}
+@media (max-width:600px){main{margin:24px auto;padding:0 16px}td.date{width:auto;display:block;padding-bottom:0;font-size:13px}td{display:block}tr{display:block;border-bottom:1px solid #eeece7}td{border-bottom:0}}
 </style>
 </head>
 <body>
+<main>
 <h1>お知らせ</h1>
-<ul>
-<li><span class="date">2026/12/15</span>年末年始の営業日について</li>
-<li><span class="date">2026/12/10</span>ログイン画面を新しくしました</li>
-<li><span class="date">2026/12/01</span>メンテナンスのお知らせ（12/5 2:00〜4:00）</li>
-<li><span class="date">2026/11/20</span>CSV の書き出しに対応しました</li>
-</ul>
+<table>
+<tr><td class="date">2026/12/15</td><td><span class="tag info">お知らせ</span>年末年始の営業日について</td></tr>
+<tr><td class="date">2026/12/10</td><td><span class="tag new">新機能</span>ログイン画面を新しくしました</td></tr>
+<tr><td class="date">2026/12/01</td><td><span class="tag warn">メンテナンス</span>12/5 2:00〜4:00 にメンテナンスを行います</td></tr>
+<tr><td class="date">2026/11/20</td><td><span class="tag new">新機能</span>CSV の書き出しに対応しました</td></tr>
+</table>
+</main>
 </body>
 </html>
