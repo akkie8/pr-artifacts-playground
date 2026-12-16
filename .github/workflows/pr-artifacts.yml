@@ -1,0 +1,58 @@
+name: pr-artifacts
+on:
+  pull_request:
+permissions:
+  contents: write
+  pull-requests: write
+env:
+  GH_TOKEN: ${{ github.token }}
+  PR: ${{ github.event.pull_request.number }}
+  HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+jobs:
+  artifacts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install && npx playwright install --with-deps chromium
+      - run: gh extension install github/gh-pr-artifact
+      - name: main を base に取り出す
+        run: git fetch origin ${{ github.base_ref }} && git worktree add base origin/${{ github.base_ref }}
+
+      - name: PR の中で動くアプリを載せる
+        run: |
+          node app/build-artifact.mjs app-preview.html
+          gh pr-artifact publish $PR --name app-preview --commit $HEAD_SHA app-preview.html
+
+      - name: ビフォーアフターのスライダーを載せる
+        run: |
+          node scripts/shoot.mjs base/index.html index.html
+          node scripts/visual-diff.mjs
+          gh pr-artifact publish $PR --name visual-diff --commit $HEAD_SHA visual-diff.html
+
+      - name: Lighthouse の前後を載せる
+        run: |
+          export CHROME_PATH=$(node -e "import('@playwright/test').then(m=>console.log(m.chromium.executablePath()))")
+          (cd base && python3 -m http.server 8081 &) ; python3 -m http.server 8082 &
+          sleep 2
+          for t in base:8081 head:8082; do
+            npx lighthouse http://localhost:${t#*:}/index.html --preset=desktop --quiet \
+              --chrome-flags="--headless=new --no-sandbox" --output=json --output-path=lh-${t%%:*}.json
+          done
+          node scripts/lighthouse-report.mjs
+          gh pr-artifact publish $PR --name lighthouse --commit $HEAD_SHA lighthouse.html
+
+      - name: E2E を回す
+        id: e2e
+        continue-on-error: true
+        run: npx playwright test
+      - name: E2E の結果を載せる
+        if: steps.e2e.outcome == 'success' || steps.e2e.outcome == 'failure'
+        run: |
+          node scripts/e2e-report.mjs
+          gh pr-artifact publish $PR --name e2e --commit $HEAD_SHA --body-file e2e.md $(sed 's/^/--attach /' attach.txt)
+      - name: E2E が落ちていたらジョブも落とす
+        if: steps.e2e.outcome == 'failure'
+        run: exit 1

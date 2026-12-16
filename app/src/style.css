@@ -1,0 +1,14 @@
+body{font-family:-apple-system,"Hiragino Sans",sans-serif;margin:0;background:#f6f5f2;color:#2b2b2b}
+main{max-width:880px;margin:40px auto;padding:0 32px}
+h1{font-size:24px;font-weight:600;margin:0 0 16px}
+.count{font-size:14px;color:#7a776f;font-weight:400;margin-left:8px}
+.filters{display:flex;gap:8px;margin-bottom:16px}
+.filters button{border:1px solid #d9d6cf;background:#fff;border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer}
+.filters button.on{background:#2f6f63;border-color:#2f6f63;color:#fff}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+td{padding:16px 20px;border-bottom:1px solid #eeece7;font-size:15px;cursor:pointer}
+tr:last-child td{border-bottom:0}
+tr.read td{color:#a8a59d}
+td.date{width:120px;color:#7a776f;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;margin-right:10px}
+.tag.info{background:#e6efec;color:#2f6f63}.tag.warn{background:#f6e7df;color:#9a4f2c}.tag.new{background:#e8ecf4;color:#3d5687}

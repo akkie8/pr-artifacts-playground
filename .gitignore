@@ -1,0 +1,12 @@
+node_modules/
+base/
+*.png
+e2e.json
+lh-*.json
+app-preview.html
+visual-diff.html
+lighthouse.html
+e2e.md
+attach.txt
+test-results/
+.claude/
