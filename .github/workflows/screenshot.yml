@@ -19,19 +19,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh extension install github/gh-pr-artifact
-          cat > shots.md <<MD
-          # 自動で撮ったスクショ
-
-          コミット ${GITHUB_SHA::7} の時点の画面です。
-
-          ## 1440px
-
-          ![1440px](./pc.png)
-
-          ## 375px
-
-          ![375px](./sp.png)
-          MD
+          printf '# 自動で撮ったスクショ\n\n![1440px](./pc.png)\n\n![375px](./sp.png)\n' > shots.md
           gh pr-artifact publish ${{ github.event.pull_request.number }} --name auto-screenshots \
             --commit ${{ github.event.pull_request.head.sha }} \
             --body-file shots.md --attach ./pc.png --attach ./sp.png
