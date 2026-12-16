@@ -1,0 +1,37 @@
+name: screenshot
+on:
+  pull_request:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  screenshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 1440px と 375px で撮る
+        run: |
+          npx -y playwright@1.65.2 install --with-deps chromium
+          npx -y playwright@1.65.2 screenshot --viewport-size=1440,560 "file://$PWD/index.html" pc.png
+          npx -y playwright@1.65.2 screenshot --viewport-size=375,560 "file://$PWD/index.html" sp.png
+      - name: Artifacts タブに投稿する
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh extension install github/gh-pr-artifact
+          cat > shots.md <<MD
+          # 自動で撮ったスクショ
+
+          コミット ${GITHUB_SHA::7} の時点の画面です。
+
+          ## 1440px
+
+          ![1440px](./pc.png)
+
+          ## 375px
+
+          ![375px](./sp.png)
+          MD
+          gh pr-artifact publish ${{ github.event.pull_request.number }} --name auto-screenshots \
+            --commit ${{ github.event.pull_request.head.sha }} \
+            --body-file shots.md --attach ./pc.png --attach ./sp.png
