@@ -1,8 +1,8 @@
 node_modules/
 base/
 *.png
-*.json
-!package.json
+e2e.json
+lh-*.json
 app-preview.html
 visual-diff.html
 lighthouse.html

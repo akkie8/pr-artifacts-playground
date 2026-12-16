@@ -49,7 +49,7 @@ jobs:
         continue-on-error: true
         run: npx playwright test
       - name: E2E の結果を載せる
-        if: always()
+        if: steps.e2e.outcome == 'success' || steps.e2e.outcome == 'failure'
         run: |
           node scripts/e2e-report.mjs
           gh pr-artifact publish $PR --name e2e --commit $HEAD_SHA --body-file e2e.md $(sed 's/^/--attach /' attach.txt)
